@@ -1,0 +1,17 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f2fe, #bfdbfe);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+input:focus {
+  outline: 2px solid #3b82f6;
+  border-color: transparent !important;
+}
+
+button:hover {
+  background: #f0f0f0;
+  transition: background 0.2s;
+}

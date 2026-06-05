@@ -1,0 +1,162 @@
+/* WeatherAnimation.css */
+.animation-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* === RAIN === */
+.rain {
+  background: linear-gradient(135deg, #4a90d9, #1e3a5f);
+}
+.raindrop {
+  position: absolute;
+  width: 2px;
+  height: 18px;
+  background: rgba(174, 214, 241, 0.8);
+  border-radius: 2px;
+  top: -20px;
+  left: calc(var(--i) * 10px + 5px);
+  animation: fall 0.8s linear infinite;
+  animation-delay: calc(var(--i) * 0.04s);
+}
+.raindrop.heavy {
+  height: 24px;
+  width: 3px;
+  animation-duration: 0.5s;
+}
+@keyframes fall {
+  to { transform: translateY(230px); opacity: 0; }
+}
+
+/* === SUN === */
+.clear {
+  background: linear-gradient(135deg, #fceabb, #f8b500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sun {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+}
+.sun-core {
+  width: 55px;
+  height: 55px;
+  background: #FFD700;
+  border-radius: 50%;
+  z-index: 2;
+  animation: pulse-core 2s ease-in-out infinite;
+}
+@keyframes pulse-core {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+.sun-ray {
+  position: absolute;
+  width: 4px;
+  height: 28px;
+  background: #FFD700;
+  border-radius: 2px;
+  top: 50%;
+  left: 50%;
+  transform-origin: center bottom;
+  transform: rotate(calc(var(--i) * 45deg)) translateX(-50%) translateY(-48px);
+  animation: pulse-ray 2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+@keyframes pulse-ray {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* === SNOW === */
+.snow {
+  background: linear-gradient(135deg, #d0e8f5, #6a9fc0);
+}
+.snowflake {
+  position: absolute;
+  font-size: 14px;
+  color: white;
+  top: -20px;
+  left: calc(var(--i) * 8px);
+  animation: snowfall calc(2.5s + var(--i) * 0.08s) linear infinite;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+@keyframes snowfall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(230px) rotate(360deg); opacity: 0; }
+}
+
+/* === THUNDERSTORM === */
+.thunderstorm {
+  background: linear-gradient(135deg, #2c3e50, #1a1a2e);
+}
+.lightning {
+  position: absolute;
+  top: 30px;
+  left: 85px;
+  width: 12px;
+  height: 60px;
+  background: #FFE135;
+  clip-path: polygon(60% 0%, 100% 0%, 40% 50%, 80% 50%, 0% 100%, 30% 50%, 0% 50%);
+  animation: flash 2s ease-in-out infinite;
+}
+@keyframes flash {
+  0%, 85%, 100% { opacity: 0; }
+  90%, 95% { opacity: 1; }
+}
+
+/* === CLOUDY === */
+.cloudy {
+  background: linear-gradient(135deg, #b0bec5, #78909c);
+}
+.cloud {
+  position: absolute;
+  background: white;
+  border-radius: 50px;
+  opacity: 0.9;
+}
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+.cloud-1 { width: 90px; height: 30px; top: 70px; left: 20px; animation: drift 4s ease-in-out infinite; }
+.cloud-1::before { width: 40px; height: 40px; top: -20px; left: 10px; }
+.cloud-1::after { width: 30px; height: 30px; top: -14px; left: 40px; }
+.cloud-2 { width: 70px; height: 24px; top: 100px; left: 60px; opacity: 0.7; animation: drift 6s ease-in-out infinite reverse; }
+.cloud-2::before { width: 30px; height: 30px; top: -16px; left: 8px; }
+.cloud-3 { width: 50px; height: 18px; top: 50px; left: 100px; opacity: 0.5; animation: drift 5s ease-in-out infinite; }
+@keyframes drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(10px); }
+}
+
+/* === FOG === */
+.fog {
+  background: linear-gradient(135deg, #cfd8dc, #90a4ae);
+}
+.fog-line {
+  position: absolute;
+  height: 8px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  width: calc(120px + var(--i) * 10px);
+  top: calc(40px + var(--i) * 30px);
+  left: 10px;
+  animation: fog-drift calc(3s + var(--i) * 0.5s) ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.3s);
+}
+@keyframes fog-drift {
+  0%, 100% { transform: translateX(0); opacity: 0.6; }
+  50% { transform: translateX(15px); opacity: 0.3; }
+}
